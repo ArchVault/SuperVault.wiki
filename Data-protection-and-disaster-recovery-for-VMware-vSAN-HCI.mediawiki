@@ -1,0 +1,30 @@
+Recently, we dealt with a vSAN hyper-converged infrastructure composed of 10 Huawei’s OceanStor data storage. One of the SSDs failed. The user removed it and replaced it with a new SSD, and then rebuilt the SSD group, causing the data loss of a virtual machine using the Zeroed Thick Provision policy in the cluster.
+![vSAN](https://github.com/ArchVault/SuperVault/assets/157358592/68f8de44-4526-49ce-aa40-68a8e1333f45)
+
+On-site data center inspection
+After on-site inspection, it was found that 10 OceanStor units all use the same configuration, 2300GB ESXi system SSDs (RAID1), 82TB HDDs, and 4*480GB SSD. One VMDK file of ID ******* was lost after the disk group was rebuilt, the size of the virtual disk is 20TB.
+
+The ESXi system disk is independent and isolated from the HDDs and SSDs. It does not participate in data storage and uses VMware VMFS.
+
+Two HHDs and one SSD form a disk group. In this case, when creating the cluster, the user chose single-point storage, enabled vSAN, and all three HDDs adopted the vSAN partitions.
+
+So two HDDs under the same disk group belong to the SSD in the disk group, but there is no direct data relationship.
+
+Conclusion
+After combing all the on-site inspection details, we decide to use our unique VMware vSAN data recovery technology to recover the lost data of the entire cluster.
+
+Data recovery
+To ensure data security, all drives of the 10 OceanStor units need to be taken out from the server separately, and data imaging of all source drives is performed completely, and then only imaging data will be operated.
+
+After the imaging process is completed, use our unique VMware vSAN data recovery technology to scan the image file and recover the data distributed stored on each drive.
+
+Before using the recovered data, according to the virtual ID, search the data distribution status and find the fault domain and sub-fault domain that belong to the virtual ID.
+
+Write the data into the data.ini profile in the root directory (if there is data in it, wipe it and write it again)
+
+Set the component saving path, and then select the image files one by one. You can also directly select the directory where all the image files are located. our unique VMware vSAN data recovery technology will automatically scan the scattered data units and reconstruct the virtual disk files.
+
+After the data recovery and extraction are completed, use Winhex to check the reconstructed files, you can access the file from the virtual disk.
+
+If you want to discuss with me for this method, welcome to mail me:
+archvault@outlook.com
