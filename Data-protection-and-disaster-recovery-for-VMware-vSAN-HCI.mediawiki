@@ -1,5 +1,4 @@
 Recently, we dealt with a vSAN hyper-converged infrastructure composed of 10 Huawei’s OceanStor data storage. One of the SSDs failed. The user removed it and replaced it with a new SSD, and then rebuilt the SSD group, causing the data loss of a virtual machine using the Zeroed Thick Provision policy in the cluster.
-![vSAN](https://github.com/ArchVault/SuperVault/assets/157358592/68f8de44-4526-49ce-aa40-68a8e1333f45)
 
 On-site data center inspection
 After on-site inspection, it was found that 10 OceanStor units all use the same configuration, 2300GB ESXi system SSDs (RAID1), 82TB HDDs, and 4*480GB SSD. One VMDK file of ID ******* was lost after the disk group was rebuilt, the size of the virtual disk is 20TB.
